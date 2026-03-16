@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Official Results 2026 — Trinbarjam Elections Commission</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'DM Sans',Arial,sans-serif;background:#f0f4f8;color:#1a1a2e;}
+
+  header{background:linear-gradient(135deg,#1F4E79 0%,#2E75B6 60%,#41a3e5 100%);color:#fff;}
+  .header-top{display:flex;align-items:center;justify-content:center;gap:20px;padding:24px 40px 16px;border-bottom:3px solid #FFD700;}
+  .logo{width:80px;height:80px;border-radius:50%;background:#fff;border:3px solid #FFD700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px rgba(0,0,0,0.25);}
+  .htext h1{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;}
+  .htext p{font-size:0.83rem;opacity:0.85;margin-top:3px;}
+  .contact-bar{background:rgba(0,0,0,0.25);text-align:center;padding:7px 20px;font-size:0.79rem;}
+  .contact-bar a{color:#FFD700;text-decoration:none;margin:0 10px;}
+  .contact-bar a:hover{text-decoration:underline;}
+
+  /* breadcrumb */
+  .breadcrumb{background:#1F4E79;padding:8px 32px;font-size:0.78rem;color:rgba(255,255,255,0.5);}
+  .breadcrumb a{color:#BDD7EE;text-decoration:none;}
+  .breadcrumb span{color:#FFD700;}
+
+  nav{background:#1F4E79;display:flex;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.3);}
+  nav a{color:#fff;text-decoration:none;padding:13px 20px;font-size:0.84rem;font-weight:600;letter-spacing:0.4px;transition:background 0.2s;}
+  nav a:hover{background:#2E75B6;}
+  nav a.active{background:#FFD700;color:#1F4E79;}
+
+  main{max-width:1200px;margin:0 auto;padding:32px 20px 80px;}
+
+  /* hero */
+  .hero{background:linear-gradient(120deg,#1F4E79,#2E75B6);color:#fff;border-radius:12px;padding:36px 40px;margin-bottom:36px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 4px 20px rgba(31,78,121,0.25);}
+  .hero h2{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;}
+  .hero p{opacity:0.85;margin-top:8px;font-size:0.94rem;line-height:1.7;}
+  .badge{background:#FFD700;color:#1F4E79;border-radius:50px;padding:12px 22px;font-weight:900;font-size:0.95rem;text-align:center;line-height:1.4;flex-shrink:0;box-shadow:0 2px 10px rgba(0,0,0,0.15);}
+
+  /* section */
+  .sec-title{font-size:1.2rem;font-weight:700;color:#fff;background:linear-gradient(90deg,#1F4E79,#2E75B6);padding:10px 20px;border-radius:6px 6px 0 0;margin-top:40px;border-bottom:3px solid #FFD700;}
+  .sec-box{background:#fff;border:1px solid #c8ddf0;border-radius:0 0 10px 10px;padding:24px;box-shadow:0 2px 10px rgba(31,78,121,0.07);}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;}
+  .stat{background:linear-gradient(135deg,#1F4E79,#2E75B6);border-radius:10px;padding:22px 16px;text-align:center;box-shadow:0 3px 12px rgba(31,78,121,0.18);}
+  .stat .val{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:900;color:#FFD700;}
+  .stat .lbl{font-size:0.78rem;color:rgba(255,255,255,0.8);margin-top:5px;font-weight:600;letter-spacing:0.3px;}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;margin-top:14px;}
+  table{width:100%;border-collapse:collapse;font-size:0.88rem;}
+  thead th{background:#1F4E79;color:#fff;padding:11px 14px;text-align:center;font-weight:700;white-space:nowrap;}
+  tbody tr:nth-child(even){background:#e8f0f9;}
+  tbody tr:hover{background:#c8ddf0;transition:background 0.15s;}
+  td{padding:10px 14px;border-bottom:1px solid #c8ddf0;text-align:center;}
+  td:first-child{text-align:left;font-weight:600;}
+
+  /* badges */
+  .b{display:inline-block;padding:2px 10px;border-radius:20px;font-size:0.75rem;font-weight:700;}
+  .b-DAP{background:#1F4E79;color:#fff;}
+  .b-WNA{background:#c0392b;color:#fff;}
+  .b-UPM{background:#27ae60;color:#fff;}
+  .b-PDR{background:#e67e22;color:#fff;}
+
+  /* bar chart */
+  .bar-row{margin-bottom:16px;}
+  .bar-lbl{display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;margin-bottom:5px;}
+  .bar-track{background:#e0eaf4;border-radius:6px;height:24px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:12px;font-size:0.76rem;font-weight:700;color:#fff;transition:width 1.4s cubic-bezier(0.34,1.2,0.64,1);}
+
+  /* refund chips */
+  .rc-yes{background:#e2efda;color:#1e6b3c;border-radius:4px;padding:2px 8px;font-size:0.74rem;font-weight:700;}
+  .rc-no{background:#fce4d6;color:#7f1d1d;border-radius:4px;padding:2px 8px;font-size:0.74rem;font-weight:700;}
+
+  /* filter bar */
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+  .filter-bar input,.filter-bar select{padding:8px 12px;border:1px solid #c8ddf0;border-radius:6px;font-size:0.84rem;font-family:'DM Sans',sans-serif;outline:none;}
+  .filter-bar input:focus,.filter-bar select:focus{border-color:#2E75B6;}
+
+  /* links section */
+  .link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px;}
+  .link-card{background:#f0f6ff;border:1px solid #c8ddf0;border-radius:10px;padding:18px 20px;transition:all 0.2s;}
+  .link-card:hover{background:#dbeafe;transform:translateY(-2px);box-shadow:0 4px 12px rgba(31,78,121,0.12);}
+  .link-card .icon{font-size:1.6rem;margin-bottom:8px;}
+  .link-card .title{font-weight:700;font-size:0.9rem;color:#1F4E79;margin-bottom:4px;}
+  .link-card a{font-size:0.78rem;color:#2E75B6;text-decoration:none;}
+  .link-card a:hover{text-decoration:underline;}
+
+  /* chart bars CSS */
+  .chart-area{display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:14px;justify-content:space-around;}
+  .cbar-wrap{display:flex;flex-direction:column;align-items:center;flex:1;}
+  .cbar{width:100%;border-radius:5px 5px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;font-size:0.66rem;font-weight:700;color:#fff;}
+  .clbl{font-size:0.64rem;text-align:center;margin-top:5px;color:#555;font-weight:600;line-height:1.3;}
+
+  footer{background:#1F4E79;color:#fff;text-align:center;padding:24px 20px;font-size:0.8rem;margin-top:60px;}
+  footer a{color:#FFD700;text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media(max-width:600px){
+    .hero{flex-direction:column;}
+    .header-top{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <svg viewBox="0 0 64 64" width="56" height="56">
+        <circle cx="32" cy="32" r="30" fill="#1F4E79" stroke="#FFD700" stroke-width="3"/>
+        <polygon points="32,8 36,20 48,20 39,28 42,40 32,33 22,40 25,28 16,20 28,20" fill="#FFD700"/>
+        <text x="50%" y="56" text-anchor="middle" font-size="7" fill="#fff" font-family="Arial" font-weight="bold">TEC</text>
+      </svg>
+    </div>
+    <div class="htext">
+      <h1>Trinbarjam Elections Commission</h1>
+      <p>Official Results Portal &nbsp;|&nbsp; National General Election 2026</p>
+    </div>
+  </div>
+  <div class="contact-bar">
+    <a href="/cdn-cgi/l/email-protection#6d04030b022d191f04030f0c1f070c000801080e190402031e430e0200">✉ <span class="__cf_email__" data-cfemail="ddb4b3bbb29da9afb4b3bfbcafb7bcb0b8b1b8bea9b4b2b3aef3beb2b0">[email&#160;protected]</span></a>
+    <span style="color:#FFD700">|</span>
+    <a href="tel:8686008683">☎ (868) 600-VOTE</a>
+    <span style="color:#FFD700">|</span>
+    <a href="https://trinbarjamelectionresults2026.netlify.app/" target="_blank">🌐 Live Results Site</a>
+    <span style="color:#FFD700">|</span>
+    <span>No. 5 Democracy Blvd, Port Trinbarjam</span>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a> &rsaquo;
+  <a href="results.html">Results</a> &rsaquo;
+  <span>National General Election 2026</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#parties">Party Results</a>
+  <a href="#constituencies">Constituencies</a>
+  <a href="#candidates">Candidates</a>
+  <a href="#links">Resources</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="overview">
+    <div>
+      <h2>National General Election 2026<br>Official Certified Results</h2>
+      <p>All results have been verified, tabulated, and certified by the<br>
+         Trinbarjam Elections Commission in accordance with the Elections Act, Cap. 2:01.<br>
+         Election held on <strong>15 March 2026</strong> across <strong>7 constituencies</strong>.</p>
+    </div>
+    <div class="badge">RESULTS<br>CERTIFIED<br>✓<br><small style="font-weight:500;font-size:0.75rem;">15 March 2026</small></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="sec-title">KEY STATISTICS</div>
+  <div class="sec-box">
+    <div class="stats">
+      <div class="stat"><div class="val">7</div><div class="lbl">Constituencies</div></div>
+      <div class="stat"><div class="val">4</div><div class="lbl">Political Parties</div></div>
+      <div class="stat"><div class="val">28</div><div class="lbl">Candidates</div></div>
+      <div class="stat"><div class="val">62,800</div><div class="lbl">Registered Voters</div></div>
+      <div class="stat"><div class="val">47,287</div><div class="lbl">Total Votes Cast</div></div>
+      <div class="stat"><div class="val">75.3%</div><div class="lbl">Avg. Voter Turnout</div></div>
+    </div>
+  </div>
+
+  <!-- PARTY RESULTS -->
+  <div class="sec-title" id="parties">TOTAL VOTES RECEIVED BY PARTY</div>
+  <div class="sec-box">
+    <div class="bar-row">
+      <div class="bar-lbl"><span><span class="b b-PDR">PDR</span> &nbsp;People's Democratic Revolution</span><span>13,446 &nbsp;(28.4%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:28.4%;background:#e67e22;">28.4%</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span><span class="b b-UPM">UPM</span> &nbsp;United Progressive Movement</span><span>12,333 &nbsp;(26.1%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:26.1%;background:#27ae60;">26.1%</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span><span class="b b-DAP">DAP</span> &nbsp;Democratic Action Party</span><span>11,327 &nbsp;(24.0%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:24%;background:#1F4E79;">24.0%</div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-lbl"><span><span class="b b-WNA">WNA</span> &nbsp;Workers National Alliance</span><span>10,181 &nbsp;(21.5%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:21.5%;background:#c0392b;">21.5%</div></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:28px;">
+      <table>
+        <thead><tr><th>Party</th><th>Full Name</th><th>Total Votes</th><th>% of Votes Cast</th><th>Seats Contested</th></tr></thead>
+        <tbody>
+          <tr><td><span class="b b-PDR">PDR</span></td><td>People's Democratic Revolution</td><td>13,446</td><td><strong style="color:#e67e22;">28.4%</strong></td><td>7</td></tr>
+          <tr><td><span class="b b-UPM">UPM</span></td><td>United Progressive Movement</td><td>12,333</td><td><strong style="color:#27ae60;">26.1%</strong></td><td>7</td></tr>
+          <tr><td><span class="b b-DAP">DAP</span></td><td>Democratic Action Party</td><td>11,327</td><td><strong style="color:#1F4E79;">24.0%</strong></td><td>7</td></tr>
+          <tr><td><span class="b b-WNA">WNA</span></td><td>Workers National Alliance</td><td>10,181</td><td><strong style="color:#c0392b;">21.5%</strong></td><td>7</td></tr>
+          <tr style="background:#BDD7EE;font-weight:700;"><td>TOTAL</td><td></td><td>47,287</td><td>100%</td><td>28</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CONSTITUENCIES -->
+  <div class="sec-title" id="constituencies">VOTES CAST BY CONSTITUENCY</div>
+  <div class="sec-box">
+    <div class="chart-area">
+      <div class="cbar-wrap"><div class="cbar" style="height:96px;background:#1F4E79;">4,968</div><div class="clbl">East<br>Central<br><small style="color:#c0392b;font-weight:700;">72%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:130px;background:#2E75B6;">8,330</div><div class="clbl">North<br><small style="color:#1F4E79;font-weight:700;">85%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:115px;background:#1F4E79;">6,800</div><div class="clbl">South<br><small style="color:#1F4E79;font-weight:700;">80%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:160px;background:#2E75B6;">10,080</div><div class="clbl">East<br><small style="color:#27ae60;font-weight:700;">90%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:112px;background:#1F4E79;">6,384</div><div class="clbl">West<br><small style="color:#1F4E79;font-weight:700;">84%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:125px;background:#2E75B6;">8,034</div><div class="clbl">North<br>West<br><small style="color:#1F4E79;font-weight:700;">78%</small></div></div>
+      <div class="cbar-wrap"><div class="cbar" style="height:175px;background:#FFD700;color:#1F4E79;">11,040</div><div class="clbl">South<br>West<br><small style="color:#27ae60;font-weight:700;">92%</small></div></div>
+    </div>
+    <p style="text-align:center;font-size:0.74rem;color:#888;margin-top:8px;">Bar height proportional to votes cast. Turnout % shown beneath each constituency.</p>
+    <div class="tbl-wrap" style="margin-top:20px;">
+      <table>
+        <thead><tr><th>Constituency</th><th>Registered Voters</th><th>Votes Cast</th><th>Abstention</th><th>Voter Turnout</th></tr></thead>
+        <tbody>
+          <tr><td>East Central</td><td>6,900</td><td>4,968</td><td>1,932</td><td>72%</td></tr>
+          <tr><td>North</td><td>9,800</td><td>8,330</td><td>1,470</td><td>85%</td></tr>
+          <tr><td>South</td><td>8,500</td><td>6,800</td><td>1,700</td><td>80%</td></tr>
+          <tr><td>East</td><td>11,200</td><td>10,080</td><td>1,120</td><td>90%</td></tr>
+          <tr><td>West</td><td>7,600</td><td>6,384</td><td>1,216</td><td>84%</td></tr>
+          <tr><td>North West</td><td>10,300</td><td>8,034</td><td>2,266</td><td>78%</td></tr>
+          <tr><td>South West</td><td>12,000</td><td>11,040</td><td>960</td><td>92%</td></tr>
+          <tr style="background:#BDD7EE;font-weight:700;"><td>TOTAL</td><td>66,300</td><td>55,636</td><td>10,664</td><td>83.9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CANDIDATES -->
+  <div class="sec-title" id="candidates">CANDIDATE RESULTS — ALL CONSTITUENCIES</div>
+  <div class="sec-box">
+    <div class="filter-bar">
+      <input type="text" id="srch" placeholder="🔍 Search candidate..." oninput="ft()" style="flex:1;min-width:180px;"/>
+      <select id="pf" onchange="ft()">
+        <option value="">All Parties</option>
+        <option>DAP</option><option>WNA</option><option>UPM</option><option>PDR</option>
+      </select>
+      <select id="cf" onchange="ft()">
+        <option value="">All Constituencies</option>
+        <option>East Central</option><option>North</option><option>South</option>
+        <option>East</option><option>West</option><option>North West</option><option>South West</option>
+      </select>
+    </div>
+    <div class="tbl-wrap">
+      <table id="ctbl">
+        <thead><tr><th>Candidate</th><th>DOB</th><th>Gender</th><th>Profession</th><th>Constituency</th><th>Party</th><th>Votes</th><th>Refund</th></tr></thead>
+        <tbody>
+          <tr data-p="PDR" data-c="East Central"><td>Jamiela South</td><td>30/12/2001</td><td>Female</td><td>Teacher</td><td>East Central</td><td><span class="b b-PDR">PDR</span></td><td>1,399</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="WNA" data-c="East Central"><td>Tiandra Knight</td><td>22/04/2005</td><td>Female</td><td>Police Officer</td><td>East Central</td><td><span class="b b-WNA">WNA</span></td><td>2,122</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="UPM" data-c="East Central"><td>Shakera Bryan</td><td>26/09/2004</td><td>Female</td><td>Student</td><td>East Central</td><td><span class="b b-UPM">UPM</span></td><td>1,959</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="DAP" data-c="East Central"><td>Alicia Myers</td><td>09/01/2004</td><td>Female</td><td>Nurse</td><td>East Central</td><td><span class="b b-DAP">DAP</span></td><td>991</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="WNA" data-c="North"><td>Delaine Lawerance</td><td>04/09/1990</td><td>Male</td><td>Nurse</td><td>North</td><td><span class="b b-WNA">WNA</span></td><td>2,729</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="DAP" data-c="North"><td>Kayona Jones</td><td>06/03/2000</td><td>Female</td><td>Teacher</td><td>North</td><td><span class="b b-DAP">DAP</span></td><td>2,159</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="North"><td>John James</td><td>17/06/1989</td><td>Male</td><td>Teacher</td><td>North</td><td><span class="b b-PDR">PDR</span></td><td>1,599</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="UPM" data-c="North"><td>Shaine Wright</td><td>17/10/1990</td><td>Male</td><td>Dentist</td><td>North</td><td><span class="b b-UPM">UPM</span></td><td>1,259</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="UPM" data-c="South"><td>Sonia Foster</td><td>14/02/2003</td><td>Female</td><td>Teacher</td><td>South</td><td><span class="b b-UPM">UPM</span></td><td>2,058</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="South"><td>Demar Russel</td><td>01/08/1997</td><td>Male</td><td>Editor</td><td>South</td><td><span class="b b-PDR">PDR</span></td><td>1,260</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="DAP" data-c="South"><td>Kevin Buckers</td><td>23/11/1995</td><td>Male</td><td>Farmer</td><td>South</td><td><span class="b b-DAP">DAP</span></td><td>840</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="WNA" data-c="South"><td>Harris Taylor</td><td>09/09/1980</td><td>Male</td><td>Lawyer</td><td>South</td><td><span class="b b-WNA">WNA</span></td><td>840</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="WNA" data-c="East"><td>Romar Sky</td><td>09/11/2004</td><td>Male</td><td>Accountant</td><td>East</td><td><span class="b b-WNA">WNA</span></td><td>1,639</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="East"><td>Mickala Mocklus</td><td>03/02/2000</td><td>Female</td><td>Sales Rep</td><td>East</td><td><span class="b b-PDR">PDR</span></td><td>2,138</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="DAP" data-c="East"><td>Kala Jones</td><td>28/02/2005</td><td>Female</td><td>Nurse</td><td>East</td><td><span class="b b-DAP">DAP</span></td><td>1,042</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="UPM" data-c="East"><td>Amadie Uter</td><td>26/03/2006</td><td>Male</td><td>Lecturer</td><td>East</td><td><span class="b b-UPM">UPM</span></td><td>1,042</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="DAP" data-c="West"><td>Demi Gayle</td><td>07/09/1990</td><td>Female</td><td>Doctor</td><td>West</td><td><span class="b b-DAP">DAP</span></td><td>2,998</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="UPM" data-c="West"><td>Nappear Sinclear</td><td>29/09/2000</td><td>Male</td><td>Manager</td><td>West</td><td><span class="b b-UPM">UPM</span></td><td>2,141</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="West"><td>Kemar Elliott</td><td>09/09/2002</td><td>Male</td><td>Principal</td><td>West</td><td><span class="b b-PDR">PDR</span></td><td>1,428</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="WNA" data-c="West"><td>Sky James</td><td>06/03/1994</td><td>Female</td><td>Nurse</td><td>West</td><td><span class="b b-WNA">WNA</span></td><td>1,278</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="North West"><td>Cola Hyman</td><td>19/12/1985</td><td>Female</td><td>Student</td><td>North West</td><td><span class="b b-PDR">PDR</span></td><td>3,250</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="DAP" data-c="North West"><td>Shancia Pearson</td><td>23/05/1978</td><td>Female</td><td>Student</td><td>North West</td><td><span class="b b-DAP">DAP</span></td><td>2,360</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="UPM" data-c="North West"><td>Yonquie Rose</td><td>22/01/1968</td><td>Female</td><td>Teacher</td><td>North West</td><td><span class="b b-UPM">UPM</span></td><td>1,836</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="WNA" data-c="North West"><td>James Campbell</td><td>24/01/2005</td><td>Male</td><td>Driver</td><td>North West</td><td><span class="b b-WNA">WNA</span></td><td>1,278</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="UPM" data-c="South West"><td>Alisa Brown</td><td>04/09/1990</td><td>Female</td><td>Entrepreneur</td><td>South West</td><td><span class="b b-UPM">UPM</span></td><td>2,139</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="PDR" data-c="South West"><td>Lala Clark</td><td>30/04/2002</td><td>Female</td><td>Doctor</td><td>South West</td><td><span class="b b-PDR">PDR</span></td><td>1,629</td><td><span class="rc-yes">✓ Due</span></td></tr>
+          <tr data-p="WNA" data-c="South West"><td>Yashaine Bryan</td><td>22/04/2005</td><td>Male</td><td>Nurse</td><td>South West</td><td><span class="b b-WNA">WNA</span></td><td>937</td><td><span class="rc-no">✗ None</span></td></tr>
+          <tr data-p="DAP" data-c="South West"><td>Inga South</td><td>28/02/1991</td><td>Female</td><td>Farmer</td><td>South West</td><td><span class="b b-DAP">DAP</span></td><td>937</td><td><span class="rc-no">✗ None</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="cnt" style="font-size:0.78rem;color:#888;margin-top:10px;">Showing 28 of 28 candidates</p>
+    <p style="font-size:0.78rem;color:#555;margin-top:4px;"><strong>Refund:</strong> Votes received ≥ 20% of votes cast in the constituency.</p>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="sec-title" id="links">RESOURCES &amp; LINKS</div>
+  <div class="sec-box">
+    <div class="link-grid">
+      <div class="link-card" style="border:2px solid #FFD700;background:#fff8e1;">
+        <div class="icon">🌐</div>
+        <div class="title" style="color:#C8960C;">Official Live Results Website</div>
+        <a href="https://trinbarjamelectionresults2026.netlify.app/" target="_blank" style="color:#e67e22;font-weight:700;">trinbarjamelectionresults2026.netlify.app</a>
+      </div>
+      <div class="link-card">
+        <div class="icon">📊</div>
+        <div class="title">Past Election Data</div>
+        <a href="https://trinbarjamelectionresults2026.netlify.app/" target="_blank">trinbarjamelectionresults2026.netlify.app</a>
+      </div>
+      <div class="link-card">
+        <div class="icon">✉</div>
+        <div class="title">Email Commission</div>
+        <a href="mailto:info@trinbarjamelections.com">info@trinbarjamelections.com</a>
+      </div>
+      <div class="link-card">
+        <div class="icon">📝</div>
+        <div class="title">Nomination Form</div>
+        <a href="TEC_Nomination_Form_2026.html">Download Nomination Form</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="sec-title" id="contact">CONTACT INFORMATION</div>
+  <div class="sec-box">
+    <table style="max-width:620px;">
+      <tbody>
+        <tr><td style="font-weight:700;color:#1F4E79;padding-right:20px;">Address</td><td>No. 5 Democracy Boulevard, Port Trinbarjam, TBJ 12345</td></tr>
+        <tr><td style="font-weight:700;color:#1F4E79;">Telephone</td><td>(868) 600-VOTE (8683)</td></tr>
+        <tr><td style="font-weight:700;color:#1F4E79;">Fax</td><td>(868) 600-3838</td></tr>
+        <tr><td style="font-weight:700;color:#1F4E79;">Email</td><td><a href="mailto:info@trinbarjamelections.com" style="color:#2E75B6;">info@trinbarjamelections.com</a></td></tr>
+        <tr><td style="font-weight:700;color:#1F4E79;">Live Results</td><td><a href="https://trinbarjamelectionresults2026.netlify.app/" target="_blank" style="color:#2E75B6;font-weight:700;">https://trinbarjamelectionresults2026.netlify.app/</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 Trinbarjam Elections Commission. All rights reserved.</p>
+  <p style="margin-top:6px;">
+    <a href="mailto:info@trinbarjamelections.com">Contact Us</a> &nbsp;|&nbsp;
+    <a href="https://trinbarjamelectionresults2026.netlify.app/" target="_blank">Live Results Site</a> &nbsp;|&nbsp;
+    <a href="#overview">Back to Top ↑</a>
+  </p>
+</footer>
+
+<script>
+fu
